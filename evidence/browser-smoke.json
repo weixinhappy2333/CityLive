@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "browser": "headless Microsoft Edge / Playwright",
+  "network": "real API, no mocks",
+  "coupon_id": 257,
+  "coupon_title": "网页闭环验收券-8ff4799e",
+  "operations": [
+    "login",
+    "search shop 12",
+    "view coupons",
+    "fresh coupon claim via browser",
+    "expired state",
+    "own orders",
+    "async notifications",
+    "mark read",
+    "empty search",
+    "403 response",
+    "mobile overflow check"
+  ],
+  "permission_error": "仅管理员可管理通知事件 (403)",
+  "page_errors": [],
+  "unexpected_console_errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/shops?page=1&size=6",
+      "status": 200,
+      "request_id": "0b1f7cc5-d93d-43e5-ac93-2c30c567014c"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me?size=50",
+      "status": 200,
+      "request_id": "fba6e7be-7929-40dc-9948-b0358be0ddf0"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "bc49a145-0852-4dba-a292-3572d5d4267d"
+    },
+    {
+      "method": "GET",
+      "path": "/shops?page=1&size=6&shop_id=12",
+      "status": 200,
+      "request_id": "93b0fd7e-9ec2-462d-bfd3-c535dfa4c4c5"
+    },
+    {
+      "method": "GET",
+      "path": "/shop/12",
+      "status": 200,
+      "request_id": "ffc0a0de-4c62-42e4-bb0b-cc825dcf69a9"
+    },
+    {
+      "method": "GET",
+      "path": "/shops/12/coupons",
+      "status": 200,
+      "request_id": "bfead1fb-e18f-4045-8357-6ce19290d91a"
+    },
+    {
+      "method": "POST",
+      "path": "/coupons/257/claim",
+      "status": 201,
+      "request_id": "842890f2-a712-4f88-804b-f8911d67a976"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me?size=50",
+      "status": 200,
+      "request_id": "0ae92b20-86e6-48a3-85c5-3de365cf667f"
+    },
+    {
+      "method": "GET",
+      "path": "/shop/12",
+      "status": 200,
+      "request_id": "c414ee22-6d78-48fd-99f0-93aab399365e"
+    },
+    {
+      "method": "GET",
+      "path": "/shops/12/coupons",
+      "status": 200,
+      "request_id": "9f69623d-7e83-4112-b578-bb3a2c2d1764"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me?size=50",
+      "status": 200,
+      "request_id": "4825dbcf-8489-4619-a61a-27c28242ad9d"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "e77c23ae-024b-43de-9017-fd4f774855b4"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "8f9a5f67-6ba5-4700-a7d3-841995598c95"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "f55eb723-1391-4f12-bedc-fadeda3853c2"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "8ce183b2-bb9d-4c1f-abf1-baac5974820f"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/5/read",
+      "status": 200,
+      "request_id": "9de9f260-dac4-481c-9068-a201e70caea9"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "36ab2e04-17aa-4625-8ee9-dc3e1a5e7b60"
+    },
+    {
+      "method": "GET",
+      "path": "/shops?page=1&size=6&name=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E6%BC%94%E7%A4%BA%E5%95%86%E5%AE%B6",
+      "status": 200,
+      "request_id": "15a1efd6-2538-4bfe-a643-0cb35571ba35"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/events",
+      "status": 403,
+      "request_id": "62dac1e65cd64c7eb5a54002f4b63562"
+    },
+    {
+      "method": "GET",
+      "path": "/shops?page=1&size=6",
+      "status": 200,
+      "request_id": "5b6fd0e6-c52a-45b4-b7d0-3362be15e82e"
+    }
+  ]
+}

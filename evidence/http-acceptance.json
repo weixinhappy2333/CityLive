@@ -1,0 +1,198 @@
+{
+  "run_id": "10b1d8dc38",
+  "date_utc": "2026-12-02T03:34:48Z",
+  "environment": "real HTTP + MySQL + Redis Streams",
+  "checks": {
+    "health": {
+      "status": "ready",
+      "dependencies": {
+        "mysql": "ok",
+        "redis": "ok"
+      },
+      "business_available": true,
+      "notifications_delayed": false
+    },
+    "shop_12": {
+      "status": 200,
+      "json": {
+        "id": 12,
+        "name": "拾光咖啡",
+        "branch": "人民广场店",
+        "address": "演示市中山路12号（自编地址）",
+        "district": "中心区",
+        "is_open": true,
+        "hours": "09:00–21:00",
+        "latitude": "31.2304",
+        "longitude": "121.4737"
+      }
+    },
+    "shop_18": {
+      "status": 200,
+      "json": {
+        "id": 18,
+        "name": "拾光咖啡",
+        "branch": "滨江店",
+        "address": "演示市滨江路18号（自编地址）",
+        "district": "滨江区",
+        "is_open": false,
+        "hours": "10:00–20:00",
+        "latitude": "31.2380",
+        "longitude": "121.4900"
+      }
+    },
+    "shop_999999": {
+      "status": 404,
+      "json": {
+        "detail": "门店不存在"
+      }
+    },
+    "http_concurrency": {
+      "coupon_id": 254,
+      "before": {
+        "stock": 1,
+        "order_count": 0,
+        "order_ids": [],
+        "event_count": 0,
+        "notification_count": 0
+      },
+      "responses": [
+        {
+          "user": "alice",
+          "status": 409,
+          "request_id": "10b1d8dc38-alice",
+          "json": {
+            "detail": "已售罄、未开始或已过期"
+          }
+        },
+        {
+          "user": "bob",
+          "status": 201,
+          "request_id": "10b1d8dc38-bob",
+          "json": {
+            "order": {
+              "id": 3,
+              "user_id": 2,
+              "coupon_id": 254,
+              "shop_id": 25,
+              "created_at": "2026-12-02T03:34:49Z",
+              "valid_until": "2026-12-03T03:34:49Z",
+              "status": "claimed"
+            },
+            "replayed": false
+          }
+        }
+      ],
+      "after": {
+        "stock": 0,
+        "order_count": 1,
+        "order_ids": [
+          3
+        ],
+        "event_count": 1,
+        "notification_count": 0
+      }
+    },
+    "retry": {
+      "status": 200,
+      "json": {
+        "order": {
+          "id": 3,
+          "user_id": 2,
+          "coupon_id": 254,
+          "shop_id": 25,
+          "created_at": "2026-12-02T03:34:49Z",
+          "valid_until": "2026-12-03T03:34:49Z",
+          "status": "claimed"
+        },
+        "replayed": true
+      },
+      "after": {
+        "stock": 0,
+        "order_count": 1,
+        "order_ids": [
+          3
+        ],
+        "event_count": 1,
+        "notification_count": 0
+      }
+    },
+    "permissions": {
+      "other_order_status": 404,
+      "no_login_status": 401,
+      "non_admin_status": 403
+    },
+    "expired": {
+      "status": 409,
+      "json": {
+        "detail": "已售罄、未开始或已过期"
+      }
+    },
+    "rollback": {
+      "method": "explicit injected exception after UPDATE, before INSERT",
+      "coupon_id": 255,
+      "before": {
+        "stock": 1,
+        "order_count": 0,
+        "order_ids": [],
+        "event_count": 0,
+        "notification_count": 0
+      },
+      "after": {
+        "stock": 1,
+        "order_count": 0,
+        "order_ids": [],
+        "event_count": 0,
+        "notification_count": 0
+      }
+    },
+    "cache": {
+      "first": "miss",
+      "second": "hit",
+      "ttl_seconds": 60
+    },
+    "notification": {
+      "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c",
+      "notification": {
+        "id": 3,
+        "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c",
+        "order_id": 3,
+        "title": "优惠券领取成功",
+        "body": "您已领取「验收专用并发券-10b1d8dc38」，订单 #3，适用门店 25，有效期至 2026-12-03T03:34:49Z。",
+        "created_at": "2026-12-02T03:34:50Z",
+        "read_at": null
+      },
+      "after_duplicate": {
+        "stock": 0,
+        "order_count": 1,
+        "order_ids": [
+          3
+        ],
+        "event_count": 1,
+        "notification_count": 1
+      }
+    },
+    "database": {
+      "version": "8.0.26",
+      "isolation": "REPEATABLE-READ",
+      "engines": [
+        {
+          "TABLE_NAME": "coupons",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "notification_events",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "orders",
+          "ENGINE": "InnoDB"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

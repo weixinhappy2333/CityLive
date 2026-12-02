@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+node_modules/
+frontend/dist/
+runtime/
+*.log
+*.pid
+*.sqlite*
+evidence/private/
+data/model-cache/
+data/qdrant/
+data/mysql/
+data/redis/
+test-results/
+DEMO_ACCESS.md

@@ -1,0 +1,28 @@
+{
+  "database": "real MySQL cityhub_test",
+  "responses": [
+    {
+      "user": 1,
+      "connection_id": 56,
+      "status": 409,
+      "detail": "已售罄、未开始或已过期"
+    },
+    {
+      "user": 2,
+      "connection_id": 57,
+      "status": 201,
+      "order": {
+        "id": 2,
+        "user_id": 2,
+        "coupon_id": 9003,
+        "shop_id": 12,
+        "created_at": "2026-12-02T03:39:10Z",
+        "valid_until": "2026-12-03T03:39:10Z",
+        "status": "claimed"
+      },
+      "replayed": false
+    }
+  ],
+  "stock_after": 0,
+  "order_count": 1
+}

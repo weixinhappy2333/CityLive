@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+DEMO_ACCESS.md
+runtime
+data
+evidence
+frontend
+tests
+__pycache__
+.pytest_cache

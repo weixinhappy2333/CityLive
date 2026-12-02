@@ -1,0 +1,23 @@
+{
+  "actual_mysql_shop_selects_cumulative": [
+    1,
+    1,
+    2
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "cache": "miss"
+    },
+    {
+      "status": 200,
+      "cache": "hit"
+    },
+    {
+      "status": 200,
+      "cache": "unavailable"
+    }
+  ],
+  "failure_method": "Configured unavailable TCP port, no mock Redis",
+  "ttl_test": "test_cache_ttl_expires_in_real_redis"
+}

@@ -1,0 +1,17 @@
+{
+  "method": "Actual owned Redis process termination then restart",
+  "before_recovery": {
+    "order_id": 12,
+    "event_state": "queued",
+    "publish_attempts": 1,
+    "stock": 0,
+    "notification_count": 0
+  },
+  "after_recovery": {
+    "order_id": 12,
+    "event_state": "completed",
+    "publish_attempts": 2,
+    "stock": 0,
+    "notification_count": 1
+  }
+}

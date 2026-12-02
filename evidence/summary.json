@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-12-02T03:39:16Z",
+  "scope": "Python Web backend; no Agent components",
+  "versions": {
+    "python": "3.12.14",
+    "mysql": "8.0.26",
+    "redis": "5.0.14.1",
+    "node": "v22.18.0"
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "20",
+    "time": "6.196",
+    "timestamp": "2026-12-02T11:39:08.619050+08:00",
+    "hostname": "DESKTOP-3D9H1I9"
+  },
+  "http_passed": true,
+  "browser_passed": true,
+  "trace_request_id": "10b1d8dc38-bob",
+  "trace_events": [
+    "coupon_claim",
+    "http_request",
+    "notification_completed",
+    "notification_duplicate",
+    "notification_published"
+  ],
+  "docker": {
+    "verified": false,
+    "reason": "Docker CLI/daemon and WSL distribution are not installed on this host; Compose was parsed and checked statically only"
+  },
+  "demo_stock_102_preserved": 1
+}
