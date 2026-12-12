@@ -1,0 +1,28 @@
+{
+  "users": {
+    "count": 3,
+    "original_columns_unchanged": true
+  },
+  "shops": {
+    "count": 3,
+    "original_columns_unchanged": true
+  },
+  "coupons": {
+    "count": 12,
+    "original_columns_unchanged": true
+  },
+  "orders": {
+    "count": 6,
+    "original_columns_unchanged": true
+  },
+  "notification_events": {
+    "count": 6,
+    "original_columns_unchanged": true
+  },
+  "notifications": {
+    "count": 6,
+    "original_columns_unchanged": true
+  },
+  "migration": "bd712f890120",
+  "legacy_vouchers_ready": 6
+}

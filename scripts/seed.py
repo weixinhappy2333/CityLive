@@ -7,12 +7,13 @@ from app.security import hash_password
 
 
 def seed():
+    if not settings().demo_seed_enabled:
+        print('Demo seed disabled. Create the first administrator with python -m scripts.init_admin.')
+        return
     if not settings().demo_password:
         raise RuntimeError('Set DEMO_PASSWORD in .env before seed')
     with SessionLocal() as db:
-        for uid, name, role in [(1, 'alice', 'user'), (2, 'bob', 'user'), (3, 'admin', 'admin')]:
-            if not db.get(User, uid):
-                db.add(User(id=uid, username=name, role=role, password_hash=hash_password(settings().demo_password)))
+        # Flush shops before users: merchant ownership introduces a users -> shops FK.
         shops = [dict(id=12, name='拾光咖啡', branch='人民广场店', address='演示市中山路12号（自编地址）', district='中心区',
                       latitude='31.2304', longitude='121.4737', is_open=True, hours='09:00–21:00'),
                  dict(id=18, name='拾光咖啡', branch='滨江店', address='演示市滨江路18号（自编地址）', district='滨江区',
@@ -23,6 +24,9 @@ def seed():
             if not db.get(Shop, item['id']):
                 db.add(Shop(**item))
         db.flush()
+        for uid, name, role in [(1, 'alice', 'user'), (2, 'bob', 'user'), (3, 'admin', 'admin')]:
+            if not db.get(User, uid):
+                db.add(User(id=uid, username=name, role=role, password_hash=hash_password(settings().demo_password)))
         instant = now()
         data = [(101, 12, '咖啡第二杯半价券', 20, False), (102, 12, '限量一张 · 手冲立减券', 1, False),
                 (103, 12, '已过期 · 秋日咖啡券', 5, True), (181, 18, '滨江店专享下午茶券', 8, False),

@@ -1,0 +1,185 @@
+{
+  "kind": "native clean room, not Docker",
+  "source_path": "D:\\codex\\2026-12-02\\li\\outputs\\citylive",
+  "work_path": "D:\\codex\\2026-12-02\\li\\work\\citylive-clean-f174921749",
+  "steps": [
+    "Creating a fresh Python virtual environment and installing the locked dependencies.",
+    "Running npm ci and a production Vue build in the copied source directory.",
+    "Initializing a separate empty MySQL instance; the existing server is untouched.",
+    "Applying all Alembic migrations with demo seed disabled; checking zero users and shops.",
+    "Running the full browser onboarding, registration, claim and redemption flow in the clean environment.",
+    "Stopping the owned Redis; checking committed orders, cache fallback and queued notifications.",
+    "Restarting the owned MySQL/API/worker; comparing persisted stock, orders and notifications."
+  ],
+  "empty_database_no_demo_users": true,
+  "first_admin_created_and_second_bootstrap_refused": true,
+  "browser_lifecycle": true,
+  "redis_recovery": {
+    "before": {
+      "stock": 0,
+      "order": {
+        "id": 3,
+        "status": "claimed"
+      },
+      "event": {
+        "id": "8d389ee2-defa-4d95-8d83-d90b3546c3f8",
+        "state": "queued",
+        "publish_attempts": 1,
+        "last_error": "TimeoutError"
+      },
+      "notification_count": 0
+    },
+    "completed": {
+      "id": "8d389ee2-defa-4d95-8d83-d90b3546c3f8",
+      "state": "completed",
+      "publish_attempts": 2,
+      "completed_at": "2026-12-02 04:09:16"
+    },
+    "notification_count_after_duplicate": 1,
+    "real_process_restart": true
+  },
+  "persistence": {
+    "stock_orders_notifications_unchanged": true,
+    "before": {
+      "coupons": [
+        {
+          "id": 1,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "withdrawn"
+        },
+        {
+          "id": 2,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "published"
+        },
+        {
+          "id": 3,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "published"
+        }
+      ],
+      "orders": [
+        {
+          "id": 1,
+          "status": "redeemed",
+          "redeemed_at": "2026-12-02 04:09:07",
+          "redeemed_by": 2,
+          "valid_until": "2026-12-09 04:09:00"
+        },
+        {
+          "id": 2,
+          "status": "redeemed",
+          "redeemed_at": "2026-12-02 04:09:08",
+          "redeemed_by": 2,
+          "valid_until": "2026-12-09 04:09:08"
+        },
+        {
+          "id": 3,
+          "status": "claimed",
+          "redeemed_at": null,
+          "redeemed_by": null,
+          "valid_until": "2026-12-09 04:09:11"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 1,
+          "event_id": "d8f72c4a-f02d-46bd-91e0-915386480569",
+          "order_id": 1,
+          "user_id": 3
+        },
+        {
+          "id": 2,
+          "event_id": "dc55aee4-76c0-464e-864d-3e794af29017",
+          "order_id": 2,
+          "user_id": 4
+        },
+        {
+          "id": 3,
+          "event_id": "8d389ee2-defa-4d95-8d83-d90b3546c3f8",
+          "order_id": 3,
+          "user_id": 3
+        }
+      ]
+    },
+    "after": {
+      "coupons": [
+        {
+          "id": 1,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "withdrawn"
+        },
+        {
+          "id": 2,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "published"
+        },
+        {
+          "id": 3,
+          "stock": 0,
+          "total_quantity": 1,
+          "publication_status": "published"
+        }
+      ],
+      "orders": [
+        {
+          "id": 1,
+          "status": "redeemed",
+          "redeemed_at": "2026-12-02 04:09:07",
+          "redeemed_by": 2,
+          "valid_until": "2026-12-09 04:09:00"
+        },
+        {
+          "id": 2,
+          "status": "redeemed",
+          "redeemed_at": "2026-12-02 04:09:08",
+          "redeemed_by": 2,
+          "valid_until": "2026-12-09 04:09:08"
+        },
+        {
+          "id": 3,
+          "status": "claimed",
+          "redeemed_at": null,
+          "redeemed_by": null,
+          "valid_until": "2026-12-09 04:09:11"
+        }
+      ],
+      "notifications": [
+        {
+          "id": 1,
+          "event_id": "d8f72c4a-f02d-46bd-91e0-915386480569",
+          "order_id": 1,
+          "user_id": 3
+        },
+        {
+          "id": 2,
+          "event_id": "dc55aee4-76c0-464e-864d-3e794af29017",
+          "order_id": 2,
+          "user_id": 4
+        },
+        {
+          "id": 3,
+          "event_id": "8d389ee2-defa-4d95-8d83-d90b3546c3f8",
+          "order_id": 3,
+          "user_id": 3
+        }
+      ]
+    },
+    "health_after_restart": 200
+  },
+  "docker": {
+    "verified": false,
+    "cli_available": false,
+    "reason": "No Docker CLI/daemon available on this Windows host; native clean-room tests are not container evidence."
+  },
+  "https": {
+    "verified": false,
+    "reason": "No authorized remote host, domain or TLS deployment configuration was provided."
+  },
+  "passed": true
+}

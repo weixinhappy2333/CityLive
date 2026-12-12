@@ -1,5 +1,6 @@
 import json
 import uuid
+from datetime import timedelta
 from fastapi import HTTPException
 from redis import Redis
 from redis.exceptions import RedisError
@@ -39,7 +40,11 @@ def get_shop(db: Session, shop_id: int, cache=True):
             status = 'miss'
         except RedisError:
             status = 'unavailable'
-    shop = db.get(Shop, shop_id)
+    # Hold a shared row lock through cache fill. A merchant update cannot commit
+    # and delete the key before a delayed old reader writes its stale value back.
+    shop = (db.scalar(select(Shop).where(Shop.id == shop_id).with_for_update(read=True)
+                      .execution_options(populate_existing=True))
+            if cache and status == 'miss' else db.get(Shop, shop_id))
     if not shop:
         raise HTTPException(404, '门店不存在')
     data = shop_dict(shop)
@@ -69,20 +74,46 @@ def list_shops(db, name=None, shop_id=None, district=None, page=1, size=10):
 def public_coupons(db, shop_id):
     get_shop(db, shop_id, cache=False)
     instant = now()
-    return [dict(id=c.id, shop_id=c.shop_id, title=c.title, stock=c.stock,
-                 starts_at=iso(c.starts_at), ends_at=iso(c.ends_at),
-                 available=c.starts_at <= instant < c.ends_at and c.stock > 0,
-                 state='expired' if instant >= c.ends_at else 'upcoming' if instant < c.starts_at else 'sold_out' if c.stock == 0 else 'available')
-            for c in db.scalars(select(Coupon).where(Coupon.shop_id == shop_id).order_by(Coupon.id))]
+    return [coupon_dict(c, instant) for c in db.scalars(select(Coupon).where(
+        Coupon.shop_id == shop_id, Coupon.publication_status != 'draft').order_by(Coupon.id))]
 
 
-def order_dict(order):
+def coupon_dict(c, instant=None):
+    instant = instant or now()
+    state = ('withdrawn' if c.publication_status != 'published' else 'expired' if instant >= c.ends_at
+             else 'upcoming' if instant < c.starts_at else 'sold_out' if c.stock == 0 else 'available')
+    return dict(id=c.id, shop_id=c.shop_id, title=c.title, stock=c.stock, total_quantity=c.total_quantity,
+                publication_status=c.publication_status, starts_at=iso(c.starts_at), ends_at=iso(c.ends_at),
+                use_starts_at=iso(c.use_starts_at), use_ends_at=iso(c.use_ends_at),
+                available=state == 'available', state=state)
+
+
+REDEMPTION_CONFIRMATION_GRACE = timedelta(minutes=5)
+
+
+def redemption_confirmation_deadline(order):
+    requested_at = order.redemption_requested_at
+    if requested_at is not None and order.valid_from <= requested_at < order.valid_until:
+        return order.valid_until + REDEMPTION_CONFIRMATION_GRACE
+    return None
+
+
+def order_dict(order, instant=None):
+    instant = now() if instant is None else instant
+    deadline = redemption_confirmation_deadline(order)
+    awaiting_confirmation = order.status == 'claimed' and deadline is not None
     return dict(id=order.id, user_id=order.user_id, coupon_id=order.coupon_id, shop_id=order.shop_id,
-                created_at=iso(order.created_at), valid_until=iso(order.valid_until),
-                status='expired' if now() >= order.valid_until else order.status)
+                created_at=iso(order.created_at), valid_from=iso(order.valid_from), valid_until=iso(order.valid_until),
+                redeemed_at=iso(order.redeemed_at) if order.redeemed_at else None, redeemed_by=order.redeemed_by,
+                redemption_requested_at=iso(order.redemption_requested_at) if order.redemption_requested_at else None,
+                redemption_confirm_by=iso(deadline) if deadline is not None else None,
+                redemption_pending=awaiting_confirmation and order.redemption_requested_at <= instant < deadline,
+                redemption_timed_out=awaiting_confirmation and instant >= deadline,
+                status=order.status if order.status != 'claimed' else 'expired' if instant >= order.valid_until
+                else 'upcoming' if instant < order.valid_from else 'claimed')
 
 
-def claim_coupon(db: Session, user_id: int, coupon_id: int, shop_id: int, after_decrement=None):
+def claim_coupon(db: Session, user_id: int, coupon_id: int, shop_id: int, after_decrement=None, before_new_claim=None):
     """One commit boundary. Test-only callback injects a failure; never exposed by HTTP."""
     try:
         existing = db.scalar(select(Order).where(Order.user_id == user_id, Order.coupon_id == coupon_id))
@@ -93,6 +124,9 @@ def claim_coupon(db: Session, user_id: int, coupon_id: int, shop_id: int, after_
             db.rollback()
             event('coupon_claim_replayed', coupon_id=coupon_id, order_id=data['id'])
             return data, True
+        # Replays bypass throttling. No inventory UPDATE/order INSERT has happened yet.
+        if before_new_claim:
+            before_new_claim(user_id)
         # Lock first, then read current coupon dates/stock. A wait must not reuse
         # a coupon snapshot or a timestamp taken before another transaction.
         coupon = db.scalar(select(Coupon).where(Coupon.id == coupon_id).with_for_update().execution_options(populate_existing=True))
@@ -103,7 +137,8 @@ def claim_coupon(db: Session, user_id: int, coupon_id: int, shop_id: int, after_
         instant = now()
         # InnoDB conditional UPDATE takes a row lock and rechecks stock after waiting.
         result = db.execute(update(Coupon).where(Coupon.id == coupon_id, Coupon.shop_id == shop_id,
-                            Coupon.stock > 0, Coupon.starts_at <= instant, Coupon.ends_at > instant)
+                            Coupon.stock > 0, Coupon.starts_at <= instant, Coupon.ends_at > instant,
+                            Coupon.publication_status == 'published')
                             .values(stock=Coupon.stock - 1).execution_options(synchronize_session=False))
         if result.rowcount != 1:
             db.rollback()
@@ -111,10 +146,11 @@ def claim_coupon(db: Session, user_id: int, coupon_id: int, shop_id: int, after_
             prior = db.scalar(select(Order).where(Order.user_id == user_id, Order.coupon_id == coupon_id))
             if prior:
                 return order_dict(prior), True
-            raise HTTPException(409, '已售罄、未开始或已过期')
+            raise HTTPException(409, '已售罄、未开始、已过期或已下架')
         if after_decrement:
             after_decrement()
-        order = Order(user_id=user_id, coupon_id=coupon_id, shop_id=shop_id, valid_until=coupon.ends_at)
+        order = Order(user_id=user_id, coupon_id=coupon_id, shop_id=shop_id,
+                      valid_from=coupon.use_starts_at, valid_until=coupon.use_ends_at)
         db.add(order)
         db.flush()
         result_data = order_dict(order)

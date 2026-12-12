@@ -3,21 +3,28 @@
   "responses": [
     {
       "user": 1,
-      "connection_id": 56,
+      "connection_id": 11,
       "status": 409,
-      "detail": "已售罄、未开始或已过期"
+      "detail": "已售罄、未开始、已过期或已下架"
     },
     {
       "user": 2,
-      "connection_id": 57,
+      "connection_id": 12,
       "status": 201,
       "order": {
         "id": 2,
         "user_id": 2,
         "coupon_id": 9003,
         "shop_id": 12,
-        "created_at": "2026-12-02T03:39:10Z",
-        "valid_until": "2026-12-03T03:39:10Z",
+        "created_at": "2026-12-12T11:54:31Z",
+        "valid_from": "2026-12-11T11:54:31Z",
+        "valid_until": "2026-12-13T11:54:31Z",
+        "redeemed_at": null,
+        "redeemed_by": null,
+        "redemption_requested_at": null,
+        "redemption_confirm_by": null,
+        "redemption_pending": false,
+        "redemption_timed_out": false,
         "status": "claimed"
       },
       "replayed": false

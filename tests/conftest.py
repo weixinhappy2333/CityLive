@@ -4,8 +4,11 @@ import pytest
 from dotenv import dotenv_values
 
 values=dotenv_values('.env')
+os.environ['ENVIRONMENT']='test'
+os.environ['DEMO_SEED_ENABLED']='true'
 os.environ['DATABASE_URL']=os.environ.get('TEST_DATABASE_URL') or values.get('TEST_DATABASE_URL') or values['DATABASE_URL'].replace('/cityhub?', '/cityhub_test?')
 os.environ['CACHE_PREFIX']='cityhub:test:shop'
+os.environ['CLAIM_RATE_PREFIX']='citylive:test:claim:rate:'+uuid.uuid4().hex
 os.environ['STREAM_NAME']='cityhub:test:notifications:'+uuid.uuid4().hex
 os.environ['STREAM_GROUP']='test-notification-workers'
 
@@ -31,6 +34,8 @@ def database():
     redis_client().delete(settings().stream_name)
     for key in redis_client().scan_iter(settings().cache_prefix+':*'):
         redis_client().delete(key)
+    for key in redis_client().scan_iter(settings().claim_rate_prefix+':*'):
+        redis_client().delete(key)
 
 
 @pytest.fixture
@@ -40,6 +45,9 @@ def db():
 
 @pytest.fixture
 def client():
+    from app.services import redis_client
+    for key in redis_client().scan_iter(settings().claim_rate_prefix+':*'):
+        redis_client().delete(key)
     with TestClient(app) as c:yield c
 
 

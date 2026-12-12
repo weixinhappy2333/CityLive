@@ -1,4 +1,4 @@
-name: cityhub
+name: citylive
 x-app: &app
   build: .
   env_file: .env
@@ -41,6 +41,7 @@ services:
       mysql: {condition: service_healthy}
   api:
     <<: *app
+    volumes: ["api-logs:/app/runtime"]
     ports: ["127.0.0.1:18012:8000"]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -52,6 +53,7 @@ services:
       retries: 10
   worker:
     <<: *app
+    volumes: ["worker-logs:/app/runtime"]
     command: ["python", "-m", "app.worker"]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -70,3 +72,5 @@ services:
 volumes:
   mysql-data:
   redis-data:
+  api-logs:
+  worker-logs:

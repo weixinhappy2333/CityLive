@@ -2,8 +2,8 @@
   "passed": true,
   "browser": "headless Microsoft Edge / Playwright",
   "network": "real API, no mocks",
-  "coupon_id": 257,
-  "coupon_title": "网页闭环验收券-8ff4799e",
+  "coupon_id": 285,
+  "coupon_title": "网页闭环验收券-66ce6d0c",
   "operations": [
     "login",
     "search shop 12",
@@ -17,7 +17,7 @@
     "403 response",
     "mobile overflow check"
   ],
-  "permission_error": "仅管理员可管理通知事件 (403)",
+  "permission_error": "仅管理员可执行此操作 (403)",
   "page_errors": [],
   "unexpected_console_errors": [],
   "requests": [
@@ -25,121 +25,127 @@
       "method": "GET",
       "path": "/shops?page=1&size=6",
       "status": 200,
-      "request_id": "0b1f7cc5-d93d-43e5-ac93-2c30c567014c"
+      "request_id": "b5c23efa-9083-4221-8182-8f9876f37f80"
     },
     {
       "method": "GET",
       "path": "/orders/me?size=50",
       "status": 200,
-      "request_id": "fba6e7be-7929-40dc-9948-b0358be0ddf0"
+      "request_id": "03a365e7-69be-441a-a9aa-5a15ad8566dd"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "bc49a145-0852-4dba-a292-3572d5d4267d"
+      "request_id": "f6e7a0fc-6b3c-4e8d-a1b3-3b04d5ccb7ae"
     },
     {
       "method": "GET",
       "path": "/shops?page=1&size=6&shop_id=12",
       "status": 200,
-      "request_id": "93b0fd7e-9ec2-462d-bfd3-c535dfa4c4c5"
+      "request_id": "df776e46-3f1b-45d7-ad17-85cc827cba0c"
     },
     {
       "method": "GET",
       "path": "/shop/12",
       "status": 200,
-      "request_id": "ffc0a0de-4c62-42e4-bb0b-cc825dcf69a9"
+      "request_id": "c1f6ca7b-a90c-4489-bc0a-10a83453af06"
     },
     {
       "method": "GET",
       "path": "/shops/12/coupons",
       "status": 200,
-      "request_id": "bfead1fb-e18f-4045-8357-6ce19290d91a"
+      "request_id": "ec70d800-d516-48f5-a5de-9fd1cb3908e2"
     },
     {
       "method": "POST",
-      "path": "/coupons/257/claim",
+      "path": "/coupons/285/claim",
       "status": 201,
-      "request_id": "842890f2-a712-4f88-804b-f8911d67a976"
+      "request_id": "e23e301f-0d21-41b5-b598-737558921d2c"
     },
     {
       "method": "GET",
       "path": "/orders/me?size=50",
       "status": 200,
-      "request_id": "0ae92b20-86e6-48a3-85c5-3de365cf667f"
+      "request_id": "b9388e94-b7f8-4efb-a698-730725ad7060"
     },
     {
       "method": "GET",
       "path": "/shop/12",
       "status": 200,
-      "request_id": "c414ee22-6d78-48fd-99f0-93aab399365e"
+      "request_id": "34b84371-e896-4eaa-9306-26973390e4b1"
     },
     {
       "method": "GET",
       "path": "/shops/12/coupons",
       "status": 200,
-      "request_id": "9f69623d-7e83-4112-b578-bb3a2c2d1764"
+      "request_id": "8d72de20-83dc-45ce-a25c-fedfec21362d"
     },
     {
       "method": "GET",
       "path": "/orders/me?size=50",
       "status": 200,
-      "request_id": "4825dbcf-8489-4619-a61a-27c28242ad9d"
+      "request_id": "6ea04fab-5fad-4eb5-8ed9-6bd764eceb6d"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "e77c23ae-024b-43de-9017-fd4f774855b4"
+      "request_id": "196bab8a-1a3b-4adf-9409-46bdfc837def"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "8f9a5f67-6ba5-4700-a7d3-841995598c95"
+      "request_id": "2646556a-29b8-4be2-8858-bcefd7b89948"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "f55eb723-1391-4f12-bedc-fadeda3853c2"
+      "request_id": "8312c363-3f08-40e6-ad6a-9121c883ff02"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "8ce183b2-bb9d-4c1f-abf1-baac5974820f"
+      "request_id": "433a5c5e-b2af-467b-bef8-06e09406f587"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me?size=50",
+      "status": 200,
+      "request_id": "fb6ee81f-582b-4c7d-895a-c8e2961175bc"
     },
     {
       "method": "POST",
-      "path": "/notifications/5/read",
+      "path": "/notifications/26/read",
       "status": 200,
-      "request_id": "9de9f260-dac4-481c-9068-a201e70caea9"
+      "request_id": "2b4659d1-f873-48c0-bdbe-bd47f0567c7b"
     },
     {
       "method": "GET",
       "path": "/notifications/me?size=50",
       "status": 200,
-      "request_id": "36ab2e04-17aa-4625-8ee9-dc3e1a5e7b60"
+      "request_id": "19bff902-fe3a-4d91-b482-52337c70498a"
     },
     {
       "method": "GET",
       "path": "/shops?page=1&size=6&name=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E6%BC%94%E7%A4%BA%E5%95%86%E5%AE%B6",
       "status": 200,
-      "request_id": "15a1efd6-2538-4bfe-a643-0cb35571ba35"
+      "request_id": "94c2647b-8d3c-4870-8df4-fa93e822f678"
     },
     {
       "method": "GET",
       "path": "/admin/events",
       "status": 403,
-      "request_id": "62dac1e65cd64c7eb5a54002f4b63562"
+      "request_id": "8d5bd9c232bb46e2941c82f2f1a48934"
     },
     {
       "method": "GET",
       "path": "/shops?page=1&size=6",
       "status": 200,
-      "request_id": "5b6fd0e6-c52a-45b4-b7d0-3362be15e82e"
+      "request_id": "454fbfe5-ccd1-45d3-8886-aeebf27e2968"
     }
   ]
 }

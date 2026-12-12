@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-12-03T09:00:40Z",
+  "commands": [
+    {
+      "command": "python -m alembic upgrade head",
+      "result": "cf721a091203; existing business hashes unchanged",
+      "evidence": "migration-after.json"
+    },
+    {
+      "command": "scripts/test.ps1 (pytest + TCP fault gateway + HTTP/browser + merchant lifecycle + export)",
+      "result": "50 passed; all acceptance assertions passed",
+      "evidence": "full-regression.txt"
+    },
+    {
+      "command": "python -m scripts.redis_process_acceptance",
+      "result": "real Redis stopped/restarted, claim201 replay200, notification exactly1",
+      "evidence": "redis-process-command.txt"
+    },
+    {
+      "command": "python -m scripts.merchant_acceptance (final after Redis restart)",
+      "result": "see final-lifecycle-command.txt",
+      "evidence": "final-lifecycle-command.txt"
+    },
+    {
+      "command": "python -m pip check; python -m alembic check; npm.cmd --prefix frontend run build",
+      "result": "all exit0",
+      "evidence": "engineering-checks.txt"
+    }
+  ]
+}

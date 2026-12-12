@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-03",
+  "data": "自编演示门店 / 免费券，无支付",
+  "dependencies": "real MySQL and Redis; TCP gateway deliberately rejects selected Redis commands",
+  "rate_config": {
+    "limit": 2,
+    "window_seconds": 4
+  },
+  "cache_ttl_seconds": 60,
+  "checks": {
+    "first_delete_failure": {
+      "old_http": {
+        "id": 12,
+        "name": "拾光咖啡",
+        "branch": "人民广场店",
+        "address": "演示市中山路12号（自编地址）",
+        "district": "中心区",
+        "is_open": true,
+        "hours": "09:00–21:00",
+        "latitude": "31.2304",
+        "longitude": "121.4737"
+      },
+      "patch_http": {
+        "shop": {
+          "id": 12,
+          "name": "拾光咖啡",
+          "branch": "人民广场店",
+          "address": "演示市中山路12号（自编地址）",
+          "district": "中心区",
+          "is_open": true,
+          "hours": "09:00–22:00",
+          "latitude": "31.2304",
+          "longitude": "121.4737"
+        },
+        "cache": "retry_pending",
+        "cache_task": {
+          "id": "66573e3b-2d93-419a-b0a2-022d8480cc5b",
+          "shop_id": 12,
+          "cache_key": "cityhub:shop:v1:12",
+          "state": "pending",
+          "attempts": 1,
+          "last_error": "ResponseError",
+          "request_id": "9a322613-7ac1-4615-baa8-a8ca6171b771",
+          "next_attempt_at": "2026-12-03T08:53:41Z",
+          "created_at": "2026-12-03T08:53:37Z",
+          "completed_at": null
+        }
+      },
+      "stale_http": {
+        "id": 12,
+        "name": "拾光咖啡",
+        "branch": "人民广场店",
+        "address": "演示市中山路12号（自编地址）",
+        "district": "中心区",
+        "is_open": true,
+        "hours": "09:00–21:00",
+        "latitude": "31.2304",
+        "longitude": "121.4737"
+      },
+      "stale_x_cache": "hit",
+      "db_hours": "09:00–22:00",
+      "redis_pttl": 57067
+    },
+    "background_recovery": {
+      "elapsed_seconds": 4.532,
+      "original_pttl_ms": 59997,
+      "task": {
+        "id": "66573e3b-2d93-419a-b0a2-022d8480cc5b",
+        "state": "completed",
+        "attempts": 2,
+        "last_error": "ResponseError",
+        "next_attempt_at": "2026-12-03 08:53:41",
+        "completed_at": "2026-12-03 08:53:41"
+      },
+      "fresh_http": {
+        "id": 12,
+        "name": "拾光咖啡",
+        "branch": "人民广场店",
+        "address": "演示市中山路12号（自编地址）",
+        "district": "中心区",
+        "is_open": true,
+        "hours": "09:00–22:00",
+        "latitude": "31.2304",
+        "longitude": "121.4737"
+      },
+      "fresh_x_cache": "miss",
+      "completed_replay_no_new_attempt": true
+    },
+    "process_restart": {
+      "before": {
+        "id": "b5a0a8be-5644-4acd-bb1d-60ef23057ed8",
+        "state": "pending",
+        "attempts": 1,
+        "last_error": "ResponseError",
+        "next_attempt_at": "2026-12-03 08:53:46",
+        "completed_at": "None"
+      },
+      "after": {
+        "id": "b5a0a8be-5644-4acd-bb1d-60ef23057ed8",
+        "state": "completed",
+        "attempts": 2,
+        "last_error": "ResponseError",
+        "next_attempt_at": "2026-12-03 08:53:46",
+        "completed_at": "2026-12-03 08:53:46"
+      },
+      "stopped_pid": 31068,
+      "new_pid": 35680,
+      "old_key_deleted": true,
+      "whole_process_tree_stopped": true
+    },
+    "rate_limit": {
+      "responses": [
+        201,
+        404,
+        429
+      ],
+      "retry_after": "4",
+      "error": {
+        "detail": "领取请求过于频繁，请稍后重试"
+      },
+      "before": {
+        "coupon_id": 278,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      },
+      "after_rejected": {
+        "coupon_id": 278,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      },
+      "other_account_status": 201,
+      "original_order_replay": 200,
+      "vue_error": "领取请求过于频繁，请稍后重试，请在 4 秒后重试（429，请求 feacc945-aece-4969-abd8-b78b3714ce2a）"
+    },
+    "window_recovery": {
+      "status": 201,
+      "database": {
+        "coupon_id": 279,
+        "stock": 0,
+        "orders": [
+          {
+            "id": 23,
+            "user_id": 19,
+            "status": "claimed"
+          }
+        ],
+        "notifications": 0
+      }
+    },
+    "redis_transport_outage": {
+      "claim_status": 201,
+      "before_recovery": {
+        "coupon_id": 280,
+        "stock": 0,
+        "orders": [
+          {
+            "id": 24,
+            "user_id": 19,
+            "status": "claimed"
+          }
+        ],
+        "notifications": 0
+      },
+      "event_before": {
+        "state": "queued",
+        "publish_attempts": 1,
+        "last_error": "ResponseError"
+      },
+      "after_recovery": {
+        "coupon_id": 280,
+        "stock": 0,
+        "orders": [
+          {
+            "id": 24,
+            "user_id": 19,
+            "status": "claimed"
+          }
+        ],
+        "notifications": 1
+      },
+      "gateway_commands_rejected": [
+        "DEL",
+        "DEL",
+        "CLIENT",
+        "CLIENT",
+        "EVAL",
+        "CLIENT",
+        "CLIENT",
+        "XADD",
+        "CLIENT",
+        "CLIENT",
+        "XGROUP",
+        "CLIENT",
+        "CLIENT",
+        "XADD",
+        "CLIENT",
+        "CLIENT",
+        "XGROUP"
+      ]
+    },
+    "transaction_rollback": {
+      "injection": "Python callback after real MySQL UPDATE",
+      "before": {
+        "coupon_id": 281,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      },
+      "after": {
+        "coupon_id": 281,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      }
+    },
+    "web_rate_hint": {
+      "http_status": 429,
+      "text": "领取请求过于频繁，请稍后重试，请在 4 秒后重试（429，请求 1d763057-046d-457d-a5a4-4961b91b55d6）\n×",
+      "before": {
+        "coupon_id": 282,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      },
+      "after": {
+        "coupon_id": 282,
+        "stock": 1,
+        "orders": [],
+        "notifications": 0
+      }
+    },
+    "browser_errors": []
+  },
+  "result": "passed"
+}

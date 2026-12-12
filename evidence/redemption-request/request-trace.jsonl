@@ -1,0 +1,63 @@
+{"time": "2026-12-08T02:59:34.050432+00:00", "event": "http_request", "request_id": "f853b167-720d-4d25-abc6-5aff3a14be0a", "method": "GET", "path": "/shops", "status": 200, "elapsed_ms": 3}
+{"time": "2026-12-08T02:59:35.179388+00:00", "event": "login_succeeded", "request_id": "d96ff68f-1949-435e-955a-2613f60ee41d", "user_id": 42}
+{"time": "2026-12-08T02:59:35.180400+00:00", "event": "http_request", "request_id": "d96ff68f-1949-435e-955a-2613f60ee41d", "method": "POST", "path": "/auth/login", "status": 200, "elapsed_ms": 343}
+{"time": "2026-12-08T02:59:35.200831+00:00", "event": "http_request", "request_id": "5d49b628-b522-430b-af6b-c03fa6582da5", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:35.220927+00:00", "event": "http_request", "request_id": "d42d771e-8faf-4974-9ed3-0ae6120c7243", "method": "GET", "path": "/notifications/me", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:35.705226+00:00", "event": "http_request", "request_id": "b2f2534e-99ef-47f7-9bc3-4444dd7eb7f4", "method": "GET", "path": "/merchant/shop", "status": 200, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:35.807837+00:00", "event": "http_request", "request_id": "4aeca51e-2934-4c8c-9ad3-7c1ce2d3a3ed", "method": "GET", "path": "/merchant/redemption-requests", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:35.861835+00:00", "event": "http_request", "request_id": "b656e7b0-a15c-411b-a207-14843c67d2c8", "method": "GET", "path": "/merchant/coupons", "status": 200, "elapsed_ms": 7}
+{"time": "2026-12-08T02:59:35.898752+00:00", "event": "http_request", "request_id": "35463e15-c659-4e13-a57a-ae674d38e7fd", "method": "GET", "path": "/merchant/orders", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:35.925403+00:00", "event": "http_request", "request_id": "f5b00c5d-f17a-4750-b2f6-fc5a0512b000", "method": "GET", "path": "/merchant/cache-tasks", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:36.028435+00:00", "event": "coupon_created", "request_id": "af0ebc32-8050-47bc-bcaf-b51924130749", "coupon_id": 295, "shop_id": 12, "operator_id": 42}
+{"time": "2026-12-08T02:59:36.028435+00:00", "event": "http_request", "request_id": "af0ebc32-8050-47bc-bcaf-b51924130749", "method": "POST", "path": "/merchant/coupons", "status": 201, "elapsed_ms": 10}
+{"time": "2026-12-08T02:59:36.048631+00:00", "event": "http_request", "request_id": "31fd5cf4-d4ff-49e4-aa52-54c254d38e40", "method": "GET", "path": "/merchant/coupons", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:36.162640+00:00", "event": "coupon_publication", "request_id": "ee5fa6de-85d2-44aa-8d15-839fdb23ebb7", "coupon_id": 295, "state": "published", "operator_id": 42}
+{"time": "2026-12-08T02:59:36.162640+00:00", "event": "http_request", "request_id": "ee5fa6de-85d2-44aa-8d15-839fdb23ebb7", "method": "POST", "path": "/merchant/coupons/295/publish", "status": 200, "elapsed_ms": 9}
+{"time": "2026-12-08T02:59:36.180447+00:00", "event": "http_request", "request_id": "11c11434-02ea-4cda-aeb0-5edfd53152f8", "method": "GET", "path": "/merchant/coupons", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:36.465671+00:00", "event": "http_request", "request_id": "21b07074-f0b1-4d36-ab92-00ab95c88b73", "method": "GET", "path": "/shops", "status": 200, "elapsed_ms": 3}
+{"time": "2026-12-08T02:59:36.974761+00:00", "event": "user_registered", "request_id": "6a4943cd-b781-4368-a7ff-1d67a70cf833", "user_id": 45}
+{"time": "2026-12-08T02:59:36.975266+00:00", "event": "http_request", "request_id": "6a4943cd-b781-4368-a7ff-1d67a70cf833", "method": "POST", "path": "/auth/register", "status": 201, "elapsed_ms": 314}
+{"time": "2026-12-08T02:59:37.304224+00:00", "event": "login_succeeded", "request_id": "b8b14f58-70f9-4445-9cc9-191d9eecc6f4", "user_id": 45}
+{"time": "2026-12-08T02:59:37.305230+00:00", "event": "http_request", "request_id": "b8b14f58-70f9-4445-9cc9-191d9eecc6f4", "method": "POST", "path": "/auth/login", "status": 200, "elapsed_ms": 314}
+{"time": "2026-12-08T02:59:37.322463+00:00", "event": "http_request", "request_id": "6622b3e5-2eee-4979-80f4-dc18ae5499c1", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:37.338999+00:00", "event": "http_request", "request_id": "3a09d3d9-efd1-481d-8041-d10ef6382526", "method": "GET", "path": "/notifications/me", "status": 200, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:37.550088+00:00", "event": "http_request", "request_id": "7a262771-ed3a-4ea8-b5df-462b806278c7", "method": "GET", "path": "/shops", "status": 200, "elapsed_ms": 3}
+{"time": "2026-12-08T02:59:37.575110+00:00", "event": "shop_read", "request_id": "415724ab-2ba4-409b-aa19-51a207a3a2ef", "shop_id": 12, "cache": "miss", "key": "cityhub:shop:v1:12"}
+{"time": "2026-12-08T02:59:37.576009+00:00", "event": "http_request", "request_id": "415724ab-2ba4-409b-aa19-51a207a3a2ef", "method": "GET", "path": "/shop/12", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:37.586223+00:00", "event": "shop_read", "request_id": "459805e7-6f73-4866-a627-7e7e6b69f21e", "shop_id": 12, "cache": "bypass", "key": "cityhub:shop:v1:12"}
+{"time": "2026-12-08T02:59:37.589356+00:00", "event": "http_request", "request_id": "459805e7-6f73-4866-a627-7e7e6b69f21e", "method": "GET", "path": "/shops/12/coupons", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:37.697794+00:00", "event": "claim_rate_allowed", "request_id": "68c5d2f7-42c1-46af-a9fa-22edb603b048", "user_id": 45, "count": 1}
+{"time": "2026-12-08T02:59:37.707484+00:00", "event": "coupon_claim", "request_id": "68c5d2f7-42c1-46af-a9fa-22edb603b048", "coupon_id": 295, "order_id": 39, "event_id": "724fccd6-b9b8-4a5a-87e9-e52b0d188192", "outcome": "created"}
+{"time": "2026-12-08T02:59:37.708960+00:00", "event": "http_request", "request_id": "68c5d2f7-42c1-46af-a9fa-22edb603b048", "method": "POST", "path": "/coupons/295/claim", "status": 201, "elapsed_ms": 17}
+{"time": "2026-12-08T02:59:37.725208+00:00", "event": "http_request", "request_id": "32fa45dc-e44d-4e04-97f6-701e2008e674", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:37.749837+00:00", "event": "shop_read", "request_id": "c6942e5d-3576-4c86-9367-30c6e8a1eff9", "shop_id": 12, "cache": "hit", "key": "cityhub:shop:v1:12"}
+{"time": "2026-12-08T02:59:37.749837+00:00", "event": "http_request", "request_id": "c6942e5d-3576-4c86-9367-30c6e8a1eff9", "method": "GET", "path": "/shop/12", "status": 200, "elapsed_ms": 3}
+{"time": "2026-12-08T02:59:37.759810+00:00", "event": "shop_read", "request_id": "4c9a96ec-6569-4d6c-b560-4670423bf1ba", "shop_id": 12, "cache": "bypass", "key": "cityhub:shop:v1:12"}
+{"time": "2026-12-08T02:59:37.764955+00:00", "event": "http_request", "request_id": "4c9a96ec-6569-4d6c-b560-4670423bf1ba", "method": "GET", "path": "/shops/12/coupons", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:37.771364+00:00", "event": "http_request", "request_id": "0f9ec1d8-4085-4895-b9f6-d3846a320300", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:37.977533+00:00", "event": "redemption_requested", "request_id": "eebf4ffe-e0fb-4186-8b41-23bd6d8f6314", "order_id": 39, "shop_id": 12, "user_id": 45}
+{"time": "2026-12-08T02:59:37.978538+00:00", "event": "http_request", "request_id": "eebf4ffe-e0fb-4186-8b41-23bd6d8f6314", "method": "POST", "path": "/orders/39/redemption-request", "status": 200, "elapsed_ms": 11}
+{"time": "2026-12-08T02:59:37.995041+00:00", "event": "http_request", "request_id": "cc3d2458-bdc8-4a01-bf76-75815e43ca44", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:38.284484+00:00", "event": "notification_published", "request_id": "68c5d2f7-42c1-46af-a9fa-22edb603b048", "event_id": "724fccd6-b9b8-4a5a-87e9-e52b0d188192", "order_id": 39, "attempt": 1, "message_id": "1796698778268-0", "elapsed_ms": 17}
+{"time": "2026-12-08T02:59:38.294469+00:00", "event": "notification_completed", "request_id": "68c5d2f7-42c1-46af-a9fa-22edb603b048", "event_id": "724fccd6-b9b8-4a5a-87e9-e52b0d188192", "order_id": 39, "attempt": 1, "elapsed_ms": 7}
+{"time": "2026-12-08T02:59:40.712058+00:00", "event": "http_request", "request_id": "67ed1c22-174c-45a6-be7a-e95082dd7c53", "method": "GET", "path": "/merchant/redemption-requests", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:41.220395+00:00", "event": "redemption_requested", "request_id": "a633356e78bc46e9ae8563a5a2eda990", "order_id": 39, "shop_id": 12, "user_id": 45}
+{"time": "2026-12-08T02:59:41.231677+00:00", "event": "http_request", "request_id": "a633356e78bc46e9ae8563a5a2eda990", "method": "POST", "path": "/orders/39/redemption-request", "status": 200, "elapsed_ms": 16}
+{"time": "2026-12-08T02:59:41.238806+00:00", "event": "http_rejected", "request_id": "29c9da0192634c47bc32fe7ddbe8e8a2", "path": "/orders/39/redemption-request", "status": 404, "error_type": "HTTPException"}
+{"time": "2026-12-08T02:59:41.239971+00:00", "event": "http_request", "request_id": "29c9da0192634c47bc32fe7ddbe8e8a2", "method": "POST", "path": "/orders/39/redemption-request", "status": 404, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:41.247441+00:00", "event": "http_rejected", "request_id": "349b0bba7ad044ca860ecc4d41d70147", "path": "/merchant/redemption-requests/39/confirm", "status": 403, "error_type": "HTTPException"}
+{"time": "2026-12-08T02:59:41.247441+00:00", "event": "http_request", "request_id": "349b0bba7ad044ca860ecc4d41d70147", "method": "POST", "path": "/merchant/redemption-requests/39/confirm", "status": 403, "elapsed_ms": 3}
+{"time": "2026-12-08T02:59:41.255473+00:00", "event": "http_rejected", "request_id": "378fad709888490a9192298147773304", "path": "/merchant/redemption-requests/39/confirm", "status": 403, "error_type": "HTTPException"}
+{"time": "2026-12-08T02:59:41.255473+00:00", "event": "http_request", "request_id": "378fad709888490a9192298147773304", "method": "POST", "path": "/merchant/redemption-requests/39/confirm", "status": 403, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:41.264336+00:00", "event": "http_request", "request_id": "1f9df1f8cc454f9cac1917c4071677f3", "method": "GET", "path": "/merchant/redemption-requests", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:41.272471+00:00", "event": "http_request", "request_id": "2e05bb74c3eb4bb4aa7d2fa156b339c7", "method": "GET", "path": "/merchant/redemption-requests", "status": 200, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:41.303445+00:00", "event": "order_redeemed", "request_id": "90932584-704a-41f8-b6ec-29bb923e1d04", "order_id": 39, "shop_id": 12, "operator_id": 42}
+{"time": "2026-12-08T02:59:41.304461+00:00", "event": "http_request", "request_id": "90932584-704a-41f8-b6ec-29bb923e1d04", "method": "POST", "path": "/merchant/redemption-requests/39/confirm", "status": 200, "elapsed_ms": 11}
+{"time": "2026-12-08T02:59:41.320415+00:00", "event": "http_request", "request_id": "a033d44d-df73-4b4e-8be5-36f799c7e7d1", "method": "GET", "path": "/merchant/redemption-requests", "status": 200, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:41.339958+00:00", "event": "http_request", "request_id": "eb64c939-c40e-4e93-b132-ad174b5ba0a0", "method": "GET", "path": "/merchant/orders", "status": 200, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:41.481276+00:00", "event": "http_request", "request_id": "a0eddfb5-e600-4b5f-819c-382b90176fa9", "method": "GET", "path": "/orders/me", "status": 200, "elapsed_ms": 4}
+{"time": "2026-12-08T02:59:41.666078+00:00", "event": "http_rejected", "request_id": "8a0289c410c4469e939e0a59d263422f", "path": "/merchant/redemption-requests/39/confirm", "status": 409, "error_type": "HTTPException"}
+{"time": "2026-12-08T02:59:41.667460+00:00", "event": "http_request", "request_id": "8a0289c410c4469e939e0a59d263422f", "method": "POST", "path": "/merchant/redemption-requests/39/confirm", "status": 409, "elapsed_ms": 6}
+{"time": "2026-12-08T02:59:41.675327+00:00", "event": "http_rejected", "request_id": "a02e452eee284924b97f0f1a1191057b", "path": "/orders/39/redemption-request", "status": 409, "error_type": "HTTPException"}
+{"time": "2026-12-08T02:59:41.675327+00:00", "event": "http_request", "request_id": "a02e452eee284924b97f0f1a1191057b", "method": "POST", "path": "/orders/39/redemption-request", "status": 409, "elapsed_ms": 5}
+{"time": "2026-12-08T02:59:41.684251+00:00", "event": "http_request", "request_id": "1af3ddb5dd4a4018ad25e49ebc699d95", "method": "GET", "path": "/orders/39", "status": 200, "elapsed_ms": 4}

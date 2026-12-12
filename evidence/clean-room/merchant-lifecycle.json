@@ -1,0 +1,557 @@
+{
+  "batch": "a624d60dec",
+  "database": "real MySQL",
+  "browser": "real Microsoft Edge / Playwright",
+  "mocks": false,
+  "merchant_created": {
+    "id": 2,
+    "username": "merchant_a624d60dec",
+    "role": "merchant",
+    "shop_id": 1
+  },
+  "coupon_created": {
+    "id": 1,
+    "shop_id": 1,
+    "title": "网页发券到核销-a624d60dec",
+    "stock": 1,
+    "total_quantity": 1,
+    "publication_status": "draft",
+    "starts_at": "2026-12-02T04:08:00Z",
+    "ends_at": "2026-12-03T04:09:00Z",
+    "use_starts_at": "2026-12-02T04:08:00Z",
+    "use_ends_at": "2026-12-09T04:09:00Z",
+    "available": false,
+    "state": "withdrawn"
+  },
+  "browser_race": {
+    "before": {
+      "coupon_id": 1,
+      "stock": 1,
+      "publication_status": "published",
+      "orders": [],
+      "event_count": 0,
+      "notification_count": 0
+    },
+    "responses": [
+      {
+        "user": "first",
+        "status": 201,
+        "json": {
+          "order": {
+            "id": 1,
+            "user_id": 3,
+            "coupon_id": 1,
+            "shop_id": 1,
+            "created_at": "2026-12-02T04:09:06Z",
+            "valid_from": "2026-12-02T04:08:00Z",
+            "valid_until": "2026-12-09T04:09:00Z",
+            "redeemed_at": null,
+            "redeemed_by": null,
+            "status": "claimed"
+          },
+          "replayed": false
+        },
+        "request_id": "962c2c6c-e08e-4f92-81d5-5b4e103ba0ce"
+      },
+      {
+        "user": "second",
+        "status": 409,
+        "json": {
+          "detail": "已售罄、未开始、已过期或已下架"
+        },
+        "request_id": "65c19079-caed-441e-ad8e-b0d91d8d1a52"
+      }
+    ],
+    "after": {
+      "coupon_id": 1,
+      "stock": 0,
+      "publication_status": "published",
+      "orders": [
+        {
+          "id": 1,
+          "user_id": 3,
+          "coupon_id": 1,
+          "shop_id": 1,
+          "created_at": "2026-12-02T04:09:06Z",
+          "valid_from": "2026-12-02T04:08:00Z",
+          "valid_until": "2026-12-09T04:09:00Z",
+          "redeemed_at": null,
+          "redeemed_by": null,
+          "status": "claimed"
+        }
+      ],
+      "event_count": 1,
+      "notification_count": 0
+    }
+  },
+  "browser_redemption": {
+    "status": 200,
+    "json": {
+      "id": 1,
+      "user_id": 3,
+      "coupon_id": 1,
+      "shop_id": 1,
+      "created_at": "2026-12-02T04:09:06Z",
+      "valid_from": "2026-12-02T04:08:00Z",
+      "valid_until": "2026-12-09T04:09:00Z",
+      "redeemed_at": "2026-12-02T04:09:07Z",
+      "redeemed_by": 2,
+      "status": "redeemed"
+    },
+    "database": {
+      "coupon_id": 1,
+      "stock": 0,
+      "publication_status": "withdrawn",
+      "orders": [
+        {
+          "id": 1,
+          "user_id": 3,
+          "coupon_id": 1,
+          "shop_id": 1,
+          "created_at": "2026-12-02T04:09:06Z",
+          "valid_from": "2026-12-02T04:08:00Z",
+          "valid_until": "2026-12-09T04:09:00Z",
+          "redeemed_at": "2026-12-02T04:09:07Z",
+          "redeemed_by": 2,
+          "status": "redeemed"
+        }
+      ],
+      "event_count": 1,
+      "notification_count": 0
+    }
+  },
+  "rejections": {
+    "duplicate_register": 409,
+    "replayed_claim": 200,
+    "duplicate_redeem": 409,
+    "other_user_order": 404,
+    "foreign_shop_management": 403
+  },
+  "tcp_concurrency": {
+    "before": {
+      "coupon_id": 2,
+      "stock": 1,
+      "publication_status": "published",
+      "orders": [],
+      "event_count": 0,
+      "notification_count": 0
+    },
+    "claim_responses": [
+      {
+        "index": 0,
+        "status": 409,
+        "json": {
+          "detail": "已售罄、未开始、已过期或已下架"
+        },
+        "request_id": "f15197cafea24b998683096c2759f300"
+      },
+      {
+        "index": 1,
+        "status": 201,
+        "json": {
+          "order": {
+            "id": 2,
+            "user_id": 4,
+            "coupon_id": 2,
+            "shop_id": 1,
+            "created_at": "2026-12-02T04:09:08Z",
+            "valid_from": "2026-12-02T04:04:08Z",
+            "valid_until": "2026-12-09T04:09:08Z",
+            "redeemed_at": null,
+            "redeemed_by": null,
+            "status": "claimed"
+          },
+          "replayed": false
+        },
+        "request_id": "2fbf4a1019ca426cb160b0e3d47b0908"
+      }
+    ],
+    "redeem_responses": [
+      {
+        "index": 0,
+        "status": 200,
+        "json": {
+          "id": 2,
+          "user_id": 4,
+          "coupon_id": 2,
+          "shop_id": 1,
+          "created_at": "2026-12-02T04:09:08Z",
+          "valid_from": "2026-12-02T04:04:08Z",
+          "valid_until": "2026-12-09T04:09:08Z",
+          "redeemed_at": "2026-12-02T04:09:08Z",
+          "redeemed_by": 2,
+          "status": "redeemed"
+        },
+        "request_id": "13ea09e301b74ec1ab16825c63c8955a"
+      },
+      {
+        "index": 1,
+        "status": 409,
+        "json": {
+          "detail": "该券已经核销，不能重复使用"
+        },
+        "request_id": "36483bea7011452280cefc43790e3a88"
+      }
+    ],
+    "after": {
+      "coupon_id": 2,
+      "stock": 0,
+      "publication_status": "published",
+      "orders": [
+        {
+          "id": 2,
+          "user_id": 4,
+          "coupon_id": 2,
+          "shop_id": 1,
+          "created_at": "2026-12-02T04:09:08Z",
+          "valid_from": "2026-12-02T04:04:08Z",
+          "valid_until": "2026-12-09T04:09:08Z",
+          "redeemed_at": "2026-12-02T04:09:08Z",
+          "redeemed_by": 2,
+          "status": "redeemed"
+        }
+      ],
+      "event_count": 1,
+      "notification_count": 0
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "94ec69e6-e9d7-4319-acbf-082556227d91"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "63d9de08-4e62-4cd8-8bc5-6dbd15a58c3f"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "b5f48af6-d376-407d-9bbd-8fb507337149"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "a69741c8-f04b-4d4d-b57d-ab5833c5456a"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "ac9e1daf-2384-4563-b113-6480d8fb1d5c"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/merchants",
+      "status": 200,
+      "request_id": "3e6f9941-82d0-48c0-b397-16c14a0f7843"
+    },
+    {
+      "method": "POST",
+      "path": "/admin/merchants",
+      "status": 201,
+      "request_id": "660e592f-765b-4b1f-a379-8fd334c655a5"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "006c3ff4-37eb-4864-b3f8-db0fd9ca82a3"
+    },
+    {
+      "method": "GET",
+      "path": "/admin/merchants",
+      "status": 200,
+      "request_id": "5b701813-e86d-4a6f-99ce-8f2d0d0dccc7"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "5dc97c10-d847-4dcf-bf4e-2b2923fb6075"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "ff5a6714-8935-424c-bed2-00adb7724bfa"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "cf64c879-8c8b-46e9-849f-545fc45a1a13"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "59903a74-477d-4332-9e52-30ec1c27a6aa"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/shop",
+      "status": 200,
+      "request_id": "8f4dfe53-bdef-439c-88b0-0edf3c796428"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/coupons",
+      "status": 200,
+      "request_id": "6be4023c-a085-4285-984f-1f2fd56e23a2"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/orders",
+      "status": 200,
+      "request_id": "5b90359c-f258-4656-823c-632ca0056548"
+    },
+    {
+      "method": "PATCH",
+      "path": "/merchant/shops/1",
+      "status": 200,
+      "request_id": "190dd1f8-90ad-485b-9ff5-42c31bb4758c"
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/coupons",
+      "status": 201,
+      "request_id": "ec6985a9-16c2-43a9-86f9-52b518cd014f"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/coupons",
+      "status": 200,
+      "request_id": "074b6902-7336-47ca-b3b0-bd2830f5e60e"
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/coupons/1/publish",
+      "status": 200,
+      "request_id": "5b848b34-e1f5-407a-88bb-e353379a9c55"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/coupons",
+      "status": 200,
+      "request_id": "7c4f55bd-61e0-4690-84e4-2e96ae7595d8"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "450075a7-a7de-4db7-9b4f-aaf7f0d7bc57"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "request_id": "638c3b79-e56e-48cc-9098-a2b7a5687afb"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "52fce019-8d71-43b0-9c1b-e77a14804e6c"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "1ecee7b1-adfd-4d07-8bdb-17b4bb958bd5"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "7cb0f4bd-50a0-441e-a297-5a4d8e76841d"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "49b0f69d-bf52-4be2-837b-8f150e1fe923"
+    },
+    {
+      "method": "GET",
+      "path": "/shop/1",
+      "status": 200,
+      "request_id": "e600ed18-134a-4390-a559-a3207f250678"
+    },
+    {
+      "method": "GET",
+      "path": "/shops/1/coupons",
+      "status": 200,
+      "request_id": "4a22b770-8e84-4f52-9ebe-8d02166f6861"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "e96d996f-1747-4312-8d7f-ec757e5b1092"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "request_id": "ad7ae006-6038-4915-bc90-0407a268c40c"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "request_id": "a444a262-d3aa-41a8-ac60-1749837674d8"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "f4852082-1334-4a3b-9638-fc5eca212e0e"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "9c804efc-aba1-41ad-a6e6-cedea6b1a710"
+    },
+    {
+      "method": "GET",
+      "path": "/shops",
+      "status": 200,
+      "request_id": "5e1b56bc-8e4d-41af-9ab7-2410f7585a94"
+    },
+    {
+      "method": "GET",
+      "path": "/shop/1",
+      "status": 200,
+      "request_id": "67563669-83db-4da6-bd91-e831e942940a"
+    },
+    {
+      "method": "GET",
+      "path": "/shops/1/coupons",
+      "status": 200,
+      "request_id": "0bba02cf-e126-4602-94c1-f430d2744714"
+    },
+    {
+      "method": "POST",
+      "path": "/coupons/1/claim",
+      "status": 201,
+      "request_id": "962c2c6c-e08e-4f92-81d5-5b4e103ba0ce"
+    },
+    {
+      "method": "POST",
+      "path": "/coupons/1/claim",
+      "status": 409,
+      "request_id": "65c19079-caed-441e-ad8e-b0d91d8d1a52"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "e7c6eca0-8cf3-4c3b-8840-0f122a786f24"
+    },
+    {
+      "method": "GET",
+      "path": "/shop/1",
+      "status": 200,
+      "request_id": "9846a3b8-d1cd-4474-a251-83a0ca1749d6"
+    },
+    {
+      "method": "GET",
+      "path": "/shops/1/coupons",
+      "status": 200,
+      "request_id": "38a8acfa-6098-4579-89fa-2a2b1c88a393"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "71a78d41-7c24-4abe-8cda-8258b1c19c5e"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/1/voucher",
+      "status": 200,
+      "request_id": "a94e279f-efe4-4581-8747-938ea255b11a"
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/coupons/1/withdraw",
+      "status": 200,
+      "request_id": "0e1db62d-d244-46ba-92bb-af22f752757c"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/coupons",
+      "status": 200,
+      "request_id": "db2ead9c-c709-4949-9b4f-0fb3ae8c543e"
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/redeem",
+      "status": 200,
+      "request_id": "6353f666-3cd5-46d6-946b-dc72f2480ae9"
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/orders",
+      "status": 200,
+      "request_id": "2a3c24a5-6b1e-4ef9-b1a0-bcd4d310d328"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/me",
+      "status": 200,
+      "request_id": "3884819c-c8bf-485d-8ddc-a901173356ed"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "5b873892-c133-4d6f-855d-5fe7bd750303"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/me",
+      "status": 200,
+      "request_id": "8cc0b695-55df-49a4-b211-983645e7f15e"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 200,
+      "request_id": "8fb3ed7a-c23e-4b51-9ec0-17bc9a1ae5b3"
+    }
+  ],
+  "page_errors": [],
+  "notification_after": {
+    "coupon_id": 1,
+    "stock": 0,
+    "publication_status": "withdrawn",
+    "orders": [
+      {
+        "id": 1,
+        "user_id": 3,
+        "coupon_id": 1,
+        "shop_id": 1,
+        "created_at": "2026-12-02T04:09:06Z",
+        "valid_from": "2026-12-02T04:08:00Z",
+        "valid_until": "2026-12-09T04:09:00Z",
+        "redeemed_at": "2026-12-02T04:09:07Z",
+        "redeemed_by": 2,
+        "status": "redeemed"
+      }
+    ],
+    "event_count": 1,
+    "notification_count": 1
+  },
+  "sensitive_log_audit": "passwords, session tokens and voucher codes absent",
+  "checked_at_utc": "2026-12-02T04:09:09Z",
+  "passed": true
+}

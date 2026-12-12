@@ -1,0 +1,20 @@
+{
+  "orders": {
+    "count": 12,
+    "sha256": "fd73cc22a3506c71dbe815bffde09c0ba5511126063b7676000ca7a9c51f658f"
+  },
+  "coupons": {
+    "count": 19,
+    "sha256": "5f32db93b00bc5eb72e9c29d570e9e175cb4ba59abd5ee39719d91cd466b8be1"
+  },
+  "notifications": {
+    "count": 12,
+    "sha256": "cc4b629029078af7c4fa48e1ca9f86703ccf51c94808ddc959ff7eea0a6c079c"
+  },
+  "notification_events": {
+    "count": 12,
+    "sha256": "d4264892f88516759c4bce03ad76fbc5675f842156671f737378cd6c451d777e"
+  },
+  "revision": "cf721a091203",
+  "unchanged": true
+}

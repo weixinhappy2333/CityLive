@@ -1,0 +1,19 @@
+..................................................                       [100%]
+============================== warnings summary ===============================
+runtime\clean-venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\codex\2026-12-02\li\outputs\citylive\runtime\clean-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 1 warning in 50.56s
+{"time": "2026-12-03T08:53:54.512533+00:00", "event": "coupon_claim_rolled_back", "request_id": "background", "coupon_id": 281}
+Cache/claim acceptance passed: evidence\cache-limit\acceptance.json
+Local .env ready; demo seed is opt-in. Secrets not printed.
+Demo seed ready (repeat-safe). Accounts: alice, bob, admin. Password: local .env DEMO_PASSWORD.
+CityLive: http://127.0.0.1:15173 | API: http://127.0.0.1:18012/docs
+Demo login: open DEMO_ACCESS.md locally. Logs: runtime/events.jsonl and runtime/logs/.
+{"time": "2026-12-03T08:54:03.813677+00:00", "event": "coupon_claim_rolled_back", "request_id": "background", "coupon_id": 284}
+PASS: actual HTTP concurrency, retry, rollback, permissions, cache, notification and duplicate delivery. Evidence: evidence/http-acceptance.json
+PASS: real browser business flow; evidence/browser-smoke.json and screenshots saved
+PASS: actual browser registration, admin onboarding, merchant publication, two-user last-one race, withdrawal, redemption, notification and logout; TCP claim/redemption races also passed.
+Evidence summary, actual schema/indexes, and correlated request -> order -> notification logs exported.

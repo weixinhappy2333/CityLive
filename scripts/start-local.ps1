@@ -76,5 +76,5 @@ if (-not (Port-Open 15173)) {
   Launch 'frontend' $node @('frontend/node_modules/vite/bin/vite.js','frontend','--host','127.0.0.1','--port','15173')
   Wait-Port 15173
 }
-Write-Output 'CityHub: http://127.0.0.1:15173 | API: http://127.0.0.1:18012/docs'
+Write-Output 'CityLive: http://127.0.0.1:15173 | API: http://127.0.0.1:18012/docs'
 Write-Output 'Demo login: open DEMO_ACCESS.md locally. Logs: runtime/events.jsonl and runtime/logs/.'

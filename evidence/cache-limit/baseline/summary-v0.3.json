@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-12-02T04:15:07Z",
+  "version": "0.3.0",
+  "scope": "registration, merchant publishing, claim, redemption, notifications",
+  "versions": {
+    "python": "3.12.14",
+    "mysql": "8.0.26",
+    "redis": "5.0.14.1",
+    "node": "v22.18.0"
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "40",
+    "time": "35.589",
+    "timestamp": "2026-12-02T12:10:39.731273+08:00",
+    "hostname": "DESKTOP-3D9H1I9"
+  },
+  "http_passed": true,
+  "browser_passed": true,
+  "merchant_lifecycle_passed": true,
+  "native_clean_room_passed": true,
+  "migration_preservation": {
+    "users": {
+      "count": 3,
+      "original_columns_unchanged": true
+    },
+    "shops": {
+      "count": 3,
+      "original_columns_unchanged": true
+    },
+    "coupons": {
+      "count": 12,
+      "original_columns_unchanged": true
+    },
+    "orders": {
+      "count": 6,
+      "original_columns_unchanged": true
+    },
+    "notification_events": {
+      "count": 6,
+      "original_columns_unchanged": true
+    },
+    "notifications": {
+      "count": 6,
+      "original_columns_unchanged": true
+    },
+    "migration": "bd712f890120",
+    "legacy_vouchers_ready": 6
+  },
+  "trace_request_id": "e9232bf4d0-alice",
+  "trace_events": [
+    "coupon_claim",
+    "http_request",
+    "notification_completed",
+    "notification_duplicate",
+    "notification_published"
+  ],
+  "docker": {
+    "verified": false,
+    "reason": "Docker CLI/daemon and WSL distribution are not installed on this host; Compose was parsed and checked statically only"
+  },
+  "https": {
+    "verified": false,
+    "reason": "No authorized remote deployment host, domain or TLS configuration supplied"
+  },
+  "demo_stock_102_preserved": 1
+}

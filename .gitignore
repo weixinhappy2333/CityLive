@@ -15,3 +15,8 @@ data/mysql/
 data/redis/
 test-results/
 DEMO_ACCESS.md
+
+# Locally downloaded reference material.
+/evidence/account-diagnosis/
+/evidence/cache-limit/reference/*
+!/evidence/cache-limit/reference/source.json

@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 request_id = contextvars.ContextVar('request_id', default='background')
-logger = logging.getLogger('cityhub')
+logger = logging.getLogger('citylive')
 logger.setLevel(logging.INFO)
 if not logger.handlers:
     logger.addHandler(logging.StreamHandler(sys.stdout))

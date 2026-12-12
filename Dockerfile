@@ -7,6 +7,6 @@ COPY app app
 COPY scripts scripts
 COPY migrations migrations
 COPY alembic.ini .
-RUN useradd -m cityhub && mkdir -p /app/runtime && chown -R cityhub:cityhub /app
-USER cityhub
+RUN useradd -m citylive && mkdir -p /app/runtime && chown -R citylive:citylive /app
+USER citylive
 CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]

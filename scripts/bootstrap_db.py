@@ -13,7 +13,7 @@ if not env:
     values = dotenv_values(root / '.env.example')
     values.update(DATABASE_URL=f'mysql+pymysql://cityhub:{password}@127.0.0.1:13306/cityhub?charset=utf8mb4',
                   MYSQL_PASSWORD=password, MYSQL_ROOT_PASSWORD=secrets.token_urlsafe(24),
-                  SESSION_SECRET=secrets.token_urlsafe(48), MCP_ACCESS_TOKEN=secrets.token_urlsafe(32),
+                  SESSION_SECRET=secrets.token_urlsafe(48),
                   DEMO_PASSWORD=secrets.token_urlsafe(12))
     (root / '.env').write_text(''.join(f'{k}={v or ""}\n' for k, v in values.items()), encoding='utf-8')
     env = values

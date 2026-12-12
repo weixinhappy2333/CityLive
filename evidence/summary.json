@@ -1,8 +1,9 @@
 {
-  "checked_at_utc": "2026-12-02T03:39:16Z",
-  "scope": "Python Web backend; no Agent components",
+  "checked_at_utc": "2026-12-08T03:00:35Z",
+  "version": "0.5.0",
+  "scope": "copy-free customer request, shop-scoped merchant confirmation, locked redemption and full backend regression",
   "versions": {
-    "python": "3.12.14",
+    "python": "3.12.16",
     "mysql": "8.0.26",
     "redis": "5.0.14.1",
     "node": "v22.18.0"
@@ -12,15 +13,59 @@
     "errors": "0",
     "failures": "0",
     "skipped": "0",
-    "tests": "20",
-    "time": "6.196",
-    "timestamp": "2026-12-02T11:39:08.619050+08:00",
+    "tests": "58",
+    "time": "47.578",
+    "timestamp": "2026-12-08T10:53:38.371552+08:00",
     "hostname": "DESKTOP-3D9H1I9"
   },
   "http_passed": true,
   "browser_passed": true,
-  "trace_request_id": "10b1d8dc38-bob",
+  "pytest_source": "evidence/redemption-request/pytest.xml",
+  "copy_free_redemption_passed": true,
+  "copy_free_order_id": 39,
+  "copy_free_evidence": "evidence/redemption-request/browser-http-mysql.json",
+  "evidence_dates": {
+    "http": null,
+    "browser": null,
+    "merchant_lifecycle": "2026-12-08T02:55:00Z",
+    "copy_free_redemption": "2026-12-08T02:59:41Z"
+  },
+  "historical_cache_fault_evidence": {
+    "version": "0.4.0",
+    "path": "evidence/cache-limit/",
+    "full_fault_scripts_retested_this_increment": false
+  },
+  "merchant_lifecycle_passed": true,
+  "cache_and_limits_passed": true,
+  "real_redis_process_recovery_passed": true,
+  "historical_native_clean_room": {
+    "version": "0.3.0",
+    "passed": true,
+    "current_version_retested": false
+  },
+  "migration_preservation": {
+    "orders": {
+      "count": 35,
+      "sha256": "6918f2580381b877a9b2b967acda0b4d9ce7a00eb6557d64ff59b2f9027ccc9e"
+    },
+    "coupons": {
+      "count": 45,
+      "sha256": "2ff1dd322b0e923dd8101deb9109e56913f970e62913b7f27c00d02c0ae04603"
+    },
+    "notifications": {
+      "count": 35,
+      "sha256": "93a7103c6c830d67188088e7cc3969a24cc9999950cdc8bd2e2eed205ee016b1"
+    },
+    "notification_events": {
+      "count": 35,
+      "sha256": "35dcaf7bfa622f4213dbd33e04a89ca2fd2265628ac7a75d1120561428edbfad"
+    },
+    "revision": "d81208091001",
+    "existing_data_preserved": true
+  },
+  "trace_request_id": "b4ba06ef5c-bob",
   "trace_events": [
+    "claim_rate_allowed",
     "coupon_claim",
     "http_request",
     "notification_completed",
@@ -30,6 +75,10 @@
   "docker": {
     "verified": false,
     "reason": "Docker CLI/daemon and WSL distribution are not installed on this host; Compose was parsed and checked statically only"
+  },
+  "https": {
+    "verified": false,
+    "reason": "No authorized remote deployment host, domain or TLS configuration supplied"
   },
   "demo_stock_102_preserved": 1
 }

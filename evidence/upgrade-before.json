@@ -1,0 +1,84 @@
+{
+  "users": {
+    "count": 3,
+    "columns": [
+      "id",
+      "username",
+      "password_hash",
+      "role"
+    ],
+    "sha256": "901f565e817fd36d54d9f94a39e97065123cf64471931df62823eb644f591bf9"
+  },
+  "shops": {
+    "count": 3,
+    "columns": [
+      "id",
+      "name",
+      "branch",
+      "address",
+      "district",
+      "is_open",
+      "hours",
+      "latitude",
+      "longitude"
+    ],
+    "sha256": "383df2b990791dd6123d1f2422b23971d3bfc7552672167a3a92abc2a2cde7e5"
+  },
+  "coupons": {
+    "count": 12,
+    "columns": [
+      "id",
+      "shop_id",
+      "title",
+      "stock",
+      "starts_at",
+      "ends_at"
+    ],
+    "sha256": "643ed43dd6ac49b612a3ba83c780a89a1b1860bcd705667fdc5c6fd89395a0b9"
+  },
+  "orders": {
+    "count": 6,
+    "columns": [
+      "id",
+      "user_id",
+      "coupon_id",
+      "shop_id",
+      "created_at",
+      "valid_until",
+      "status"
+    ],
+    "sha256": "fc6006a3e920e4d3a85695a28edbc634edee82bc574893a6114c2bce26922353"
+  },
+  "notification_events": {
+    "count": 6,
+    "columns": [
+      "id",
+      "order_id",
+      "user_id",
+      "state",
+      "publish_attempts",
+      "delivery_attempts",
+      "last_error",
+      "request_id",
+      "next_attempt_at",
+      "published_at",
+      "completed_at",
+      "created_at"
+    ],
+    "sha256": "60c01e27ee90d70cdd25af5fb45398c76a09b3c63064308d71eaf7d794e6c7b7"
+  },
+  "notifications": {
+    "count": 6,
+    "columns": [
+      "id",
+      "event_id",
+      "user_id",
+      "order_id",
+      "title",
+      "body",
+      "created_at",
+      "read_at"
+    ],
+    "sha256": "6cd4394beb76fb681391e3dba1002813ecf5eaed7332f31fc72bc0bae5938596"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "cwd": "D:\\codex\\2026-12-02\\li\\outputs\\citylive",
+  "commands": [
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m alembic upgrade head",
+      "exit_code": 0,
+      "result": "cf721a091203 -> d81208091001; old-row hashes preserved"
+    },
+    {
+      "command": "scripts/stop-local.ps1 -AppOnly; scripts/start-local.ps1",
+      "exit_code": 0,
+      "result": "API, worker and frontend restarted; MySQL and Redis retained"
+    },
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m pytest tests/test_redemption_requests.py -q --junitxml=evidence/redemption-request/pytest-focused.xml",
+      "exit_code": 0,
+      "result": "8 passed, 1 dependency warning in 10.60s"
+    },
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m pytest -q --junitxml=evidence/redemption-request/pytest.xml",
+      "exit_code": 0,
+      "result": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "58",
+        "time": "47.578",
+        "timestamp": "2026-12-08T10:53:38.371552+08:00",
+        "hostname": "DESKTOP-3D9H1I9"
+      }
+    },
+    {
+      "command": "npm.cmd run build (frontend/)",
+      "exit_code": 0,
+      "result": "Vite production build passed"
+    },
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m scripts.redemption_request_acceptance",
+      "exit_code": 0,
+      "result": {
+        "order_id": 39,
+        "passed": true,
+        "rerun_reason": "Verify that pending notice updates to redeemed after automatic refresh"
+      }
+    },
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m scripts.merchant_acceptance",
+      "exit_code": 0,
+      "result": "browser lifecycle + independent TCP claim/redemption races passed"
+    },
+    {
+      "command": "runtime/clean-venv/Scripts/python.exe -m alembic check",
+      "exit_code": 0,
+      "result": "No new upgrade operations detected"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "No whitespace errors; existing CRLF normalization warnings"
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "dependencies": {
+      "mysql": "ok",
+      "redis": "ok"
+    },
+    "business_available": true,
+    "notifications_delayed": false
+  },
+  "api_version": "0.5.0"
+}

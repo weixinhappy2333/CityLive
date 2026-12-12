@@ -1,0 +1,7 @@
+{
+  "url": "https://codeload.github.com/Xiaoc7r/CityHub/zip/02b45fe",
+  "sha256": "859e4352d8ddce63e7e5b1c40e0214f97e2e93e5bc203008d36e1386c06d5fc7",
+  "archive_root": "CityHub-02b45fe/",
+  "full_commit": "02b45fe54c7c01ca380715e14f1dadb6c5b46c72",
+  "message": "fix: constrain image deletion to generated upload paths"
+}

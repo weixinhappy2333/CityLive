@@ -1,5 +1,6 @@
-{"time": "2026-12-02T03:34:49.376136+00:00", "event": "coupon_claim", "request_id": "10b1d8dc38-bob", "coupon_id": 254, "order_id": 3, "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c", "outcome": "created"}
-{"time": "2026-12-02T03:34:49.376136+00:00", "event": "http_request", "request_id": "10b1d8dc38-bob", "method": "POST", "path": "/coupons/254/claim", "status": 201, "elapsed_ms": 46}
-{"time": "2026-12-02T03:34:50.529386+00:00", "event": "notification_published", "request_id": "10b1d8dc38-bob", "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c", "order_id": 3, "attempt": 1, "message_id": "1796182490521-0", "elapsed_ms": 9}
-{"time": "2026-12-02T03:34:50.548915+00:00", "event": "notification_completed", "request_id": "10b1d8dc38-bob", "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c", "order_id": 3, "attempt": 1, "elapsed_ms": 13}
-{"time": "2026-12-02T03:34:51.557083+00:00", "event": "notification_duplicate", "request_id": "10b1d8dc38-bob", "event_id": "918d795c-5f02-47d5-a519-aeeffdbfb27c", "order_id": 3}
+{"time": "2026-12-03T08:54:03.738365+00:00", "event": "claim_rate_allowed", "request_id": "b4ba06ef5c-bob", "user_id": 2, "count": 1}
+{"time": "2026-12-03T08:54:03.749263+00:00", "event": "coupon_claim", "request_id": "b4ba06ef5c-bob", "coupon_id": 283, "order_id": 25, "event_id": "bddb4a07-737f-4e98-8cdb-0b3d38248e72", "outcome": "created"}
+{"time": "2026-12-03T08:54:03.750266+00:00", "event": "http_request", "request_id": "b4ba06ef5c-bob", "method": "POST", "path": "/coupons/283/claim", "status": 201, "elapsed_ms": 44}
+{"time": "2026-12-03T08:54:04.172853+00:00", "event": "notification_published", "request_id": "b4ba06ef5c-bob", "event_id": "bddb4a07-737f-4e98-8cdb-0b3d38248e72", "order_id": 25, "attempt": 1, "message_id": "1796288044167-0", "elapsed_ms": 8}
+{"time": "2026-12-03T08:54:04.205628+00:00", "event": "notification_completed", "request_id": "b4ba06ef5c-bob", "event_id": "bddb4a07-737f-4e98-8cdb-0b3d38248e72", "order_id": 25, "attempt": 1, "elapsed_ms": 13}
+{"time": "2026-12-03T08:54:05.213566+00:00", "event": "notification_duplicate", "request_id": "b4ba06ef5c-bob", "event_id": "bddb4a07-737f-4e98-8cdb-0b3d38248e72", "order_id": 25}

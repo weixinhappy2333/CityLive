@@ -1,6 +1,7 @@
 import re
 import time
 import uuid
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ConfigDict
@@ -8,14 +9,27 @@ from sqlalchemy import select, text, func
 from sqlalchemy.orm import Session
 from app.db import get_db, engine, now
 from app.models import User, NotificationEvent
-from app.security import current_user, admin_user, verify_password, issue_token
+from app.security import current_user, admin_user, authenticate
+from app.config import settings
+from app.commerce import router as commerce_router
+from app.accounts import router as accounts_router
 from app.services import (get_shop, list_shops, public_coupons, claim_coupon, my_orders,
                           own_order, redis_client, my_notifications, mark_notification_read)
 from app.queue import event_dict
 from app.logging import event, request_id
+from app.claim_limits import check_claim_limit
 
-app = FastAPI(title='CityHub 商家优惠券与订单服务', version='0.2.0',
+@asynccontextmanager
+async def lifespan(app):
+    if len(settings().session_secret) < 32 or settings().session_secret.startswith('CHANGE_ME'):
+        raise RuntimeError('Configure a random SESSION_SECRET of at least 32 characters')
+    yield
+
+
+app = FastAPI(title='CityLive 商家优惠券与订单服务', version='0.5.0', lifespan=lifespan,
               description='Python Web 后端演示：MySQL 事务、权限、Redis 缓存与站内通知。全部业务数据均为自编。')
+app.include_router(accounts_router)
+app.include_router(commerce_router)
 
 
 @app.middleware('http')
@@ -58,7 +72,7 @@ async def validation_failure(request, exc):
 
 @app.get('/health/live')
 def liveness():
-    return {'status': 'alive', 'demo_data': True}
+    return {'status': 'alive', 'demo_seed_enabled': settings().demo_seed_enabled}
 
 
 @app.get('/health/ready')
@@ -84,22 +98,20 @@ class Input(BaseModel):
 
 
 class Login(Input):
-    username: str = Field(min_length=1, max_length=50)
+    username: str = Field(min_length=1, max_length=50, pattern=r'^[a-zA-Z0-9_]+$')
     password: str = Field(min_length=1, max_length=128)
 
 
 @app.post('/auth/login')
-def login(body: Login, db: Session = Depends(get_db)):
-    user = db.scalar(select(User).where(User.username == body.username))
-    if not user or not verify_password(body.password, user.password_hash):
-        raise HTTPException(401, '用户名或密码错误')
-    return {'access_token': issue_token(user.id), 'token_type': 'bearer',
-            'user': {'id': user.id, 'username': user.username, 'role': user.role}}
+def login(body: Login, request: Request, db: Session = Depends(get_db)):
+    # Do not trust forwarded IP headers from arbitrary clients.
+    return authenticate(db, body.username.strip(), body.password, request.client.host if request.client else 'unknown')
 
 
 @app.get('/auth/me')
 def me(user: User = Depends(current_user)):
-    return {'id': user.id, 'username': user.username, 'role': user.role}
+    from app.security import user_dict
+    return user_dict(user)
 
 
 # Teaching entry: router -> Session dependency -> get_shop -> primary key -> JSON.
@@ -132,7 +144,7 @@ class Claim(Input):
 def claim(coupon_id: int, body: Claim, response: Response, user: User = Depends(current_user), db: Session = Depends(get_db)):
     if coupon_id <= 0:
         raise HTTPException(422, '券编号必须为正整数')
-    data, replayed = claim_coupon(db, user.id, coupon_id, body.shop_id)
+    data, replayed = claim_coupon(db, user.id, coupon_id, body.shop_id, before_new_claim=check_claim_limit)
     response.status_code = 200 if replayed else 201
     return {'order': data, 'replayed': replayed}
 

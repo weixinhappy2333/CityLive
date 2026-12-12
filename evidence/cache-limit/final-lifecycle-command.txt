@@ -1,0 +1,1 @@
+PASS: actual browser registration, admin onboarding, merchant publication, two-user last-one race, withdrawal, redemption, notification and logout; TCP claim/redemption races also passed.

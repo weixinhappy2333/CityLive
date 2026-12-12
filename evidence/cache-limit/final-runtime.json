@@ -1,0 +1,15 @@
+{
+  "api_health_status": 200,
+  "health": {
+    "status": "ready",
+    "dependencies": {
+      "mysql": "ok",
+      "redis": "ok"
+    },
+    "business_available": true,
+    "notifications_delayed": false
+  },
+  "web_status": 200,
+  "api_version": "0.4.0",
+  "docker_cli": null
+}

@@ -1,0 +1,22 @@
+{
+  "compose_static_check": true,
+  "services": [
+    "api",
+    "frontend",
+    "migrate",
+    "mysql",
+    "redis",
+    "worker"
+  ],
+  "persistent_volumes": [
+    "mysql-data",
+    "redis-data",
+    "api-logs",
+    "worker-logs"
+  ],
+  "docker_cli": null,
+  "docker_build_start_verified": false,
+  "reason": "Docker CLI and daemon are unavailable on this host; no container execution evidence exists.",
+  "https_verified": false,
+  "https_reason": "No authorized remote deployment host, domain or TLS configuration supplied."
+}

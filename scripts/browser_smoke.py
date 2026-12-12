@@ -26,6 +26,8 @@ def main():
         page.on('response',lambda r:requests.append({'method':r.request.method,'path':r.url.split('/api')[-1],
              'status':r.status,'request_id':r.headers.get('x-request-id')}) if '/api/' in r.url and '/auth/' not in r.url else None)
         page.goto('http://127.0.0.1:15173/');expect(page.get_by_test_id('shop-12')).to_be_visible()
+        expect(page).to_have_title('CityLive · 商家优惠券与订单服务')
+        expect(page.locator('.brand')).to_contain_text('CityLive')
         page.screenshot(path='evidence/browser-home.png',full_page=True)
         page.get_by_role('button',name='登录',exact=True).click()
         page.get_by_label('账号',exact=True).fill('alice');page.get_by_label('密码',exact=True).fill(settings().demo_password)
@@ -52,7 +54,7 @@ def main():
         page.get_by_role('button',name='发现好店').click();page.get_by_label('搜索商家').fill('不存在的演示商家')
         page.get_by_role('button',name='搜索好店 ↗').click();expect(page.locator('.empty')).to_be_visible()
         # Exercise a real authorization rejection through Vue's fetch helper.
-        denied=page.evaluate("""async()=>{const r=await fetch('/api/admin/events',{headers:{Authorization:'Bearer '+sessionStorage.getItem('cityhub-token')}});const data=await r.json();return data.detail+' ('+r.status+')'}""")
+        denied=page.evaluate("""async()=>{const r=await fetch('/api/admin/events',{headers:{Authorization:'Bearer '+sessionStorage.getItem('citylive-token')}});const data=await r.json();return data.detail+' ('+r.status+')'}""")
         assert '403' in denied
         page.get_by_label('搜索商家').fill('');page.get_by_role('button',name='搜索好店 ↗').click()
         expect(page.locator('.shop-card')).to_have_count(3)

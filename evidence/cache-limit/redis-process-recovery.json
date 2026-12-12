@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-03",
+  "fault": "real local redis-server graceful SHUTDOWN SAVE, then restart",
+  "data": "自编演示门店免费券",
+  "redis_port": 16379,
+  "coupon_id": 289,
+  "before": {
+    "stock": 1,
+    "orders": [],
+    "events": [],
+    "notifications": 0
+  },
+  "unavailable": {
+    "health_status": 503,
+    "health": {
+      "status": "degraded",
+      "dependencies": {
+        "mysql": "ok",
+        "redis": "TimeoutError"
+      },
+      "business_available": true,
+      "notifications_delayed": true
+    },
+    "claim_status": 201,
+    "request_id": "8b9448ccb17848b28913a5d9acb37f9b",
+    "replay_status": 200,
+    "database": {
+      "stock": 0,
+      "orders": [
+        {
+          "id": 30,
+          "status": "claimed"
+        }
+      ],
+      "events": [
+        {
+          "id": "f621c400-57bb-4381-aeee-e54db6e4f222",
+          "state": "queued",
+          "publish_attempts": 1,
+          "last_error": "TimeoutError"
+        }
+      ],
+      "notifications": 0
+    }
+  },
+  "after_recovery": {
+    "stock": 0,
+    "orders": [
+      {
+        "id": 30,
+        "status": "claimed"
+      }
+    ],
+    "events": [
+      {
+        "id": "f621c400-57bb-4381-aeee-e54db6e4f222",
+        "state": "completed",
+        "publish_attempts": 3,
+        "last_error": null
+      }
+    ],
+    "notifications": 1
+  },
+  "duplicate_notification_count": 1,
+  "limiter_degraded_log": {
+    "time": "2026-12-03T08:58:45.176464+00:00",
+    "event": "claim_rate_degraded",
+    "request_id": "8b9448ccb17848b28913a5d9acb37f9b",
+    "user_id": 26,
+    "error_type": "TimeoutError",
+    "policy": "mysql_continue"
+  },
+  "result": "passed"
+}

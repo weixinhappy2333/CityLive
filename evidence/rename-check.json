@@ -1,0 +1,162 @@
+{
+  "project": "CityLive",
+  "project_path": "D:\\codex\\2026-12-02\\li\\outputs\\citylive",
+  "database_preserved": true,
+  "before": {
+    "shops": 3,
+    "users": 3,
+    "coupons": 11,
+    "orders": 5,
+    "notification_events": 5,
+    "notifications": 5,
+    "coupon_stocks": [
+      [
+        101,
+        19
+      ],
+      [
+        102,
+        1
+      ],
+      [
+        103,
+        5
+      ],
+      [
+        181,
+        8
+      ],
+      [
+        251,
+        15
+      ],
+      [
+        252,
+        0
+      ],
+      [
+        253,
+        1
+      ],
+      [
+        254,
+        0
+      ],
+      [
+        255,
+        1
+      ],
+      [
+        256,
+        0
+      ],
+      [
+        257,
+        0
+      ]
+    ]
+  },
+  "after": {
+    "shops": 3,
+    "users": 3,
+    "coupons": 11,
+    "orders": 5,
+    "notification_events": 5,
+    "notifications": 5,
+    "coupon_stocks": [
+      [
+        101,
+        19
+      ],
+      [
+        102,
+        1
+      ],
+      [
+        103,
+        5
+      ],
+      [
+        181,
+        8
+      ],
+      [
+        251,
+        15
+      ],
+      [
+        252,
+        0
+      ],
+      [
+        253,
+        1
+      ],
+      [
+        254,
+        0
+      ],
+      [
+        255,
+        1
+      ],
+      [
+        256,
+        0
+      ],
+      [
+        257,
+        0
+      ]
+    ]
+  },
+  "openapi_title": "CityLive 商家优惠券与订单服务",
+  "checks": {
+    "/health/ready": {
+      "status": 200,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "mysql": "ok",
+          "redis": "ok"
+        },
+        "business_available": true,
+        "notifications_delayed": false
+      }
+    },
+    "/shop/12": {
+      "status": 200,
+      "body": {
+        "id": 12,
+        "name": "拾光咖啡",
+        "branch": "人民广场店",
+        "address": "演示市中山路12号（自编地址）",
+        "district": "中心区",
+        "is_open": true,
+        "hours": "09:00–21:00",
+        "latitude": "31.2304",
+        "longitude": "121.4737"
+      }
+    },
+    "/shop/18": {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "拾光咖啡",
+        "branch": "滨江店",
+        "address": "演示市滨江路18号（自编地址）",
+        "district": "滨江区",
+        "is_open": false,
+        "hours": "10:00–20:00",
+        "latitude": "31.2380",
+        "longitude": "121.4900"
+      }
+    },
+    "/shop/999999": {
+      "status": 404,
+      "body": {
+        "detail": "门店不存在"
+      }
+    }
+  }
+}
